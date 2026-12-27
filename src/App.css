@@ -744,6 +744,13 @@ button, a { -webkit-tap-highlight-color: transparent; }
   letter-spacing: 1.7px;
 }
 
+.experience-location {
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 1.5px;
+}
+
 .experience-description {
   align-self: center;
   max-width: 550px;
