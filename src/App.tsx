@@ -27,16 +27,33 @@ gsap.registerPlugin(ScrollTrigger);
 const experiences = [
   {
     number: "01",
+    period: "DEC 2026 — PRESENT",
+    company: "REDBRICK OFFICES",
+    role: "CLOUD & INFRASTRUCTURE ARCHITECT",
+    location: "NAVI MUMBAI",
+    description:
+      "Designing and supporting scalable IT infrastructure across cloud, hybrid environments, system architecture and endpoint solutions.",
+    tags: [
+      "IT Infrastructure",
+      "System Design",
+      "Endpoint Solutions",
+      "Cloud",
+      "High Availability",
+    ],
+    current: true,
+  },
+  {
+    number: "02",
     period: "SEP 2025 — PRESENT",
     company: "MEHRWERT INFOTECH PVT. LTD.",
     role: "IT SUPPORT EXECUTIVE",
     description:
       "Supporting users across hardware, software, Windows and network environments, with a focus on diagnosis, reliable fixes and smooth day-to-day IT operations.",
     tags: ["Hardware", "Software", "Windows", "Networking", "User Support"],
-    current: true,
+    current: false,
   },
   {
-    number: "02",
+    number: "03",
     period: "MAR 2024 — SEP 2025",
     company: "BP MARINE ACADEMY",
     role: "DESKTOP SUPPORT ENGINEER",
@@ -46,7 +63,7 @@ const experiences = [
     current: false,
   },
   {
-    number: "03",
+    number: "04",
     period: "MAR 2019 — MAY 2019",
     company: "INFIYUG TECHNOLOGIES",
     role: "WEB DEVELOPMENT INTERN",
@@ -514,6 +531,9 @@ function App() {
                   </div>
                   <h3>{item.company}</h3>
                   <h4>{item.role}</h4>
+                  {item.location && (
+                    <p className="experience-location">{item.location}</p>
+                  )}
                 </div>
 
                 <p className="experience-description">{item.description}</p>
