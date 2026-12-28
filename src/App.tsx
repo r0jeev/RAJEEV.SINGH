@@ -1,6 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   FaArrowDown,
   FaArrowUpRightFromSquare,
@@ -18,8 +17,6 @@ import {
   FaWhatsapp,
 } from "react-icons/fa6";
 import "./App.css";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const displayYear = 2027;
 
@@ -82,19 +79,6 @@ function App() {
         { opacity: 1, y: 0, duration: 0.75, stagger: 0.08, ease: "power2.out" }
       );
 
-      gsap.utils.toArray<HTMLElement>(".reveal").forEach((element) => {
-        gsap.fromTo(
-          element,
-          { opacity: 0, y: 24 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.65,
-            ease: "power2.out",
-            scrollTrigger: { trigger: element, start: "top 88%" },
-          }
-        );
-      });
     }, rootRef);
 
     return () => ctx.revert();
