@@ -203,6 +203,7 @@ function App() {
   const rootRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
+    const labGalleryMedia = gsap.matchMedia(rootRef);
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ".hero-element",
@@ -282,9 +283,39 @@ function App() {
           }
         );
       });
+
+      labGalleryMedia.add(
+        "(min-width: 769px) and (prefers-reduced-motion: no-preference)",
+        () => {
+          const gallery = rootRef.current?.querySelector<HTMLElement>(".labs-gallery");
+          const track = gallery?.querySelector<HTMLElement>(".labs-grid");
+          if (!gallery || !track) return;
+
+          const getScrollDistance = () =>
+            Math.max(0, track.scrollWidth - gallery.clientWidth);
+
+          return gsap.to(track, {
+            x: () => -getScrollDistance(),
+            ease: "none",
+            scrollTrigger: {
+              trigger: gallery,
+              start: "top top+=100",
+              end: () => `+=${getScrollDistance()}`,
+              pin: gallery,
+              pinSpacing: true,
+              scrub: 1,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
+            },
+          });
+        }
+      );
     }, rootRef);
 
-    return () => ctx.revert();
+    return () => {
+      ctx.revert();
+      labGalleryMedia.revert();
+    };
   }, []);
 
   return (
@@ -632,34 +663,40 @@ function App() {
             </p>
           </div>
 
-          <div className="labs-grid">
-            {labProjects.map((project) => (
-              <article className="lab-card reveal" key={project.number}>
-                <div className="lab-top">
-                  <span>{project.number}</span>
-                  <div className="lab-icon">{project.icon}</div>
-                </div>
+          <div className="labs-gallery">
+            <div className="labs-gallery-meta" aria-hidden="true">
+              <span>FIELD NOTES / 01—04</span>
+              <span>SCROLL TO EXPLORE <b>↔</b></span>
+            </div>
+            <div className="labs-grid">
+              {labProjects.map((project) => (
+                <article className="lab-card reveal" key={project.number}>
+                  <div className="lab-top">
+                    <span>{project.number}</span>
+                    <div className="lab-icon">{project.icon}</div>
+                  </div>
 
-                <span className="lab-label">{project.label}</span>
-                <h3>{project.title}</h3>
+                  <span className="lab-label">{project.label}</span>
+                  <h3>{project.title}</h3>
 
-                <div className="lab-flow">
-                  {project.flow.map((step, index) => (
-                    <div key={step}>
-                      <span>{step}</span>
-                      {index < project.flow.length - 1 && <i>→</i>}
-                    </div>
-                  ))}
-                </div>
+                  <div className="lab-flow">
+                    {project.flow.map((step, index) => (
+                      <div key={step}>
+                        <span>{step}</span>
+                        {index < project.flow.length - 1 && <i>→</i>}
+                      </div>
+                    ))}
+                  </div>
 
-                <p>{project.description}</p>
+                  <p>{project.description}</p>
 
-                <div className="lab-status">
-                  <span />
-                  {project.status}
-                </div>
-              </article>
-            ))}
+                  <div className="lab-status">
+                    <span />
+                    {project.status}
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 

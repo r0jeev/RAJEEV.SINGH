@@ -2032,3 +2032,58 @@ body {
   background: #42dbe8 !important;
   color: #080808 !important;
 }
+
+/* Scroll-driven field notes gallery inspired by the reference portfolio. */
+.labs-gallery {
+  width: 100%;
+  overflow: hidden;
+}
+
+.labs-gallery-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  color: #625e57;
+  font: 500 8px "DM Mono", monospace;
+  letter-spacing: 1.8px;
+}
+
+.labs-gallery-meta b {
+  margin-left: 8px;
+  color: #42dbe8;
+  font-size: 15px;
+}
+
+.labs-gallery .labs-grid {
+  display: flex !important;
+  grid-template-columns: none !important;
+  gap: 18px;
+  width: max-content;
+}
+
+.labs-gallery .lab-card {
+  flex: 0 0 min(700px, 58vw);
+  min-height: 390px;
+}
+
+@media (max-width: 768px), (prefers-reduced-motion: reduce) {
+  .labs-gallery {
+    overflow: visible;
+  }
+
+  .labs-gallery .labs-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    width: 100%;
+  }
+
+  .labs-gallery .lab-card {
+    width: auto;
+    min-height: 315px;
+  }
+
+  .labs-gallery-meta span:last-child {
+    display: none;
+  }
+}
