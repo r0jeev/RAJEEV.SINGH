@@ -21,7 +21,7 @@ import "./App.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const currentYear = new Date().getFullYear();
+const displayYear = 2027;
 
 const jobs = [
   {
@@ -129,7 +129,7 @@ function App() {
         <section className="breaking-strip" aria-label="Availability">
           <span className="breaking-label">AVAILABLE</span>
           <p>IT Support · Desktop Support · Systems &amp; Infrastructure</p>
-          <time>Updated {currentYear}</time>
+          <time>Updated {displayYear}</time>
         </section>
 
         <section className="lead-story">
@@ -153,7 +153,7 @@ function App() {
           <aside className="portrait-panel reveal-on-load" aria-label="Profile summary">
             <div className="portrait-index">
               <span>RS</span>
-              <span>01 / 2026</span>
+              <span>01 / {displayYear}</span>
             </div>
             <div className="portrait-mark">
               <FaWrench />
@@ -304,7 +304,7 @@ function App() {
       <footer className="footer">
         <strong>RAJEEV SINGH</strong>
         <span>IT Support Engineer · Navi Mumbai</span>
-        <span>© {currentYear}</span>
+        <span>© {displayYear}</span>
       </footer>
     </div>
   );
