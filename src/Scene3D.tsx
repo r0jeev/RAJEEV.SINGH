@@ -7,11 +7,10 @@ import * as THREE from "three";
    UNIQUE COLOUR PALETTE
 ========================================================= */
 
-const PURPLE = "#8B5CF6";
-const LIME = "#B8FF3D";
-const CORAL = "#FF6B8A";
-const DARK = "#0B0912";
-const PANEL = "#15111F";
+const RED = "#F43F5E";
+const CORAL = "#FB7185";
+const DARK = "#0B080A";
+const PANEL = "#151013";
 
 /* =========================================================
    MONITOR
@@ -69,8 +68,8 @@ function Monitor() {
         <boxGeometry args={[5.05, 3.0, 0.05]} />
 
         <meshStandardMaterial
-          color="#090810"
-          emissive="#180D2B"
+          color="#0D080A"
+          emissive="#2B0B13"
           emissiveIntensity={0.8}
         />
       </mesh>
@@ -81,7 +80,7 @@ function Monitor() {
         <boxGeometry args={[5.12, 3.07, 0.025]} />
 
         <meshBasicMaterial
-          color={PURPLE}
+          color={RED}
           transparent
           opacity={0.28}
         />
@@ -94,7 +93,7 @@ function Monitor() {
       <mesh position={[-1.55, 1.05, 0.24]}>
         <boxGeometry args={[1.7, 0.16, 0.025]} />
 
-        <meshBasicMaterial color={LIME} />
+        <meshBasicMaterial color={RED} />
       </mesh>
 
       <mesh position={[1.75, 1.05, 0.24]}>
@@ -134,19 +133,19 @@ function Monitor() {
       <mesh position={[-2.15, 0.55, 0.27]}>
         <boxGeometry args={[0.65, 0.08, 0.03]} />
 
-        <meshBasicMaterial color={LIME} />
+        <meshBasicMaterial color={RED} />
       </mesh>
 
       <mesh position={[-2.15, 0.30, 0.27]}>
         <boxGeometry args={[0.95, 0.06, 0.03]} />
 
-        <meshBasicMaterial color="#625A70" />
+        <meshBasicMaterial color="#62515A" />
       </mesh>
 
       <mesh position={[-2.15, 0.10, 0.27]}>
         <boxGeometry args={[0.75, 0.06, 0.03]} />
 
-        <meshBasicMaterial color="#625A70" />
+        <meshBasicMaterial color="#62515A" />
       </mesh>
 
       {/* Network graph */}
@@ -154,7 +153,7 @@ function Monitor() {
       <mesh position={[0.25, 0.62, 0.27]}>
         <boxGeometry args={[1.1, 0.05, 0.03]} />
 
-        <meshBasicMaterial color={PURPLE} />
+        <meshBasicMaterial color={RED} />
       </mesh>
 
       <mesh position={[0.25, 0.35, 0.27]}>
@@ -166,7 +165,7 @@ function Monitor() {
       <mesh position={[0.25, 0.08, 0.27]}>
         <boxGeometry args={[1.35, 0.05, 0.03]} />
 
-        <meshBasicMaterial color={LIME} />
+        <meshBasicMaterial color={RED} />
       </mesh>
 
       {/* Server status */}
@@ -174,7 +173,7 @@ function Monitor() {
       <mesh position={[1.95, 0.55, 0.27]}>
         <sphereGeometry args={[0.11, 16, 16]} />
 
-        <meshBasicMaterial color={LIME} />
+        <meshBasicMaterial color={RED} />
       </mesh>
 
       <mesh position={[1.95, 0.18, 0.27]}>
@@ -188,13 +187,13 @@ function Monitor() {
       <mesh position={[-1.55, -0.75, 0.27]}>
         <boxGeometry args={[2.0, 0.08, 0.03]} />
 
-        <meshBasicMaterial color="#413A4C" />
+        <meshBasicMaterial color="#413035" />
       </mesh>
 
       <mesh position={[0.75, -0.75, 0.27]}>
         <boxGeometry args={[1.4, 0.08, 0.03]} />
 
-        <meshBasicMaterial color={PURPLE} />
+        <meshBasicMaterial color={RED} />
       </mesh>
 
       {/* Animated scan line */}
@@ -206,7 +205,7 @@ function Monitor() {
         <boxGeometry args={[4.7, 0.018, 0.025]} />
 
         <meshBasicMaterial
-          color={LIME}
+          color={RED}
           transparent
           opacity={0.55}
         />
@@ -220,7 +219,7 @@ function Monitor() {
       >
         <sphereGeometry args={[0.045, 16, 16]} />
 
-        <meshBasicMaterial color={LIME} />
+        <meshBasicMaterial color={RED} />
       </mesh>
 
       {/* STAND */}
@@ -229,7 +228,7 @@ function Monitor() {
         <boxGeometry args={[0.34, 0.9, 0.34]} />
 
         <meshStandardMaterial
-          color="#15121D"
+          color="#140C0F"
           metalness={0.8}
           roughness={0.25}
         />
@@ -241,7 +240,7 @@ function Monitor() {
         <boxGeometry args={[1.8, 0.18, 0.8]} />
 
         <meshStandardMaterial
-          color="#111018"
+          color="#100B0D"
           metalness={0.85}
           roughness={0.25}
         />
@@ -278,7 +277,7 @@ function Keyboard() {
         <boxGeometry args={[4.7, 0.24, 1.55]} />
 
         <meshStandardMaterial
-          color="#111018"
+          color="#100B0D"
           metalness={0.75}
           roughness={0.25}
         />
@@ -310,12 +309,12 @@ function Keyboard() {
             <meshStandardMaterial
               color={
                 special
-                  ? LIME
-                  : "#292431"
+                  ? RED
+                  : "#231518"
               }
               emissive={
                 special
-                  ? LIME
+                  ? RED
                   : "#000000"
               }
               emissiveIntensity={
@@ -334,7 +333,7 @@ function Keyboard() {
         />
 
         <meshStandardMaterial
-          color="#453C50"
+          color="#352126"
         />
       </mesh>
     </group>
@@ -371,7 +370,7 @@ function Mouse() {
         />
 
         <meshStandardMaterial
-          color="#15121D"
+          color="#140C0F"
           metalness={0.8}
           roughness={0.2}
         />
@@ -435,10 +434,10 @@ function TechParticles() {
               <meshBasicMaterial
                 color={
                   i % 3 === 0
-                    ? LIME
+                    ? RED
                     : i % 3 === 1
                     ? CORAL
-                    : PURPLE
+                    : RED
                 }
               />
             </mesh>
@@ -462,13 +461,13 @@ function Desk() {
         />
 
         <meshStandardMaterial
-          color="#110D18"
+          color="#0E080A"
           metalness={0.5}
           roughness={0.4}
         />
       </mesh>
 
-      {/* Purple underglow */}
+      {/* Red underglow */}
 
       <mesh position={[0, -3.10, -0.15]}>
         <boxGeometry
@@ -476,7 +475,7 @@ function Desk() {
         />
 
         <meshBasicMaterial
-          color={PURPLE}
+          color={RED}
           transparent
           opacity={0.12}
         />
@@ -497,13 +496,13 @@ function Scene() {
       <pointLight
         position={[4, 4, 5]}
         intensity={7}
-        color={PURPLE}
+        color={RED}
       />
 
       <pointLight
         position={[-4, 2, 4]}
         intensity={5}
-        color={LIME}
+        color={RED}
       />
 
       <pointLight

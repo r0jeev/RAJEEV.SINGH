@@ -44,7 +44,7 @@ const experiences = [
   },
   {
     number: "02",
-    period: "SEP 2025 — PRESENT",
+    period: "SEP 2025 — NOV 2026",
     company: "MEHRWERT INFOTECH PVT. LTD.",
     role: "IT SUPPORT EXECUTIVE",
     description:
