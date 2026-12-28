@@ -15,6 +15,7 @@ import {
   FaMicrosoft,
   FaWrench,
   FaLocationDot,
+  FaWhatsapp,
 } from "react-icons/fa6";
 import "./App.css";
 
@@ -112,7 +113,13 @@ function App() {
           <a href="#labs">Labs</a>
           <a href="#contact">Contact</a>
         </nav>
-        <a className="edition" href="mailto:rajivssingh810@gmail.com">
+        <a
+          className="edition"
+          href="https://wa.me/919324910710"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Contact Rajeev on WhatsApp"
+        >
           <span>NAVI MUMBAI EDITION</span>
           <strong>LET’S TALK <FaArrowUpRightFromSquare /></strong>
         </a>
@@ -283,6 +290,9 @@ function App() {
             </a>
             <a href="tel:+919324910710">
               <FaPhone /><span><b>Phone</b>+91 93249 10710</span><FaArrowUpRightFromSquare />
+            </a>
+            <a className="whatsapp-link" href="https://wa.me/919324910710" target="_blank" rel="noreferrer">
+              <FaWhatsapp /><span><b>WhatsApp</b>Message Rajeev directly</span><FaArrowUpRightFromSquare />
             </a>
             <a href="https://www.linkedin.com/in/rajeev-singh-06915137a" target="_blank" rel="noreferrer">
               <FaLinkedinIn /><span><b>LinkedIn</b>/in/rajeev-singh-06915137a</span><FaArrowUpRightFromSquare />

@@ -205,7 +205,7 @@
 }
 .portrait-mark svg { font-size: 64px; margin-bottom: 18px; }
 .portrait-mark span {
-  font: 800 48px/.82 Georgia, "Times New Roman", serif;
+  font: 800 clamp(30px, 3.8vw, 48px)/.88 Georgia, "Times New Roman", serif;
   letter-spacing: -3px;
   color: var(--paper);
 }
@@ -451,9 +451,13 @@
 .contact-copy { padding: 58px 50px; }
 .contact-copy h2 { margin: 38px 0 28px; }
 .contact-copy p { max-width: 580px; color: #666359; font-size: 15px; line-height: 1.7; }
-.contact-links { border-left: 1px solid var(--ink); }
+.contact-links {
+  display: grid;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  border-left: 1px solid var(--ink);
+}
 .contact-links a {
-  height: 33.333%;
+  min-height: 0;
   display: grid;
   grid-template-columns: 40px 1fr 20px;
   align-items: center;
@@ -463,7 +467,13 @@
   font: 500 10px "DM Mono", monospace;
 }
 .contact-links a:last-child { border-bottom: 0; }
-.contact-links a > span { display: flex; flex-direction: column; gap: 6px; }
+.contact-links a > span {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
 .contact-links a b { color: #898578; text-transform: uppercase; }
 .contact-links a:hover { background: var(--ink); color: var(--paper); }
 
@@ -492,7 +502,7 @@
   .contact-section { grid-template-columns: 220px 1fr 340px; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .masthead { height: 76px; padding: 0 18px; }
   .edition span { display: none; }
   .breaking-strip { height: 38px; grid-template-columns: 92px 1fr; margin: 0 18px; }
@@ -525,6 +535,7 @@
   .contact-mark { margin: 18px 18px 0; min-height: 220px; }
   .contact-copy { padding: 48px 18px; }
   .contact-links { border-left: 0; border-top: 1px solid var(--ink); }
+  .contact-links { grid-template-rows: repeat(4, 92px); }
   .contact-links a { height: 92px; }
   .footer { height: 90px; grid-template-columns: 1fr auto; padding: 0 18px; }
   .footer span:nth-child(2) { display: none; }
