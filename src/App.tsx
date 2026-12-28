@@ -10,835 +10,291 @@ import {
   FaWindows,
   FaNetworkWired,
   FaDesktop,
-  FaGears,
   FaShieldHalved,
   FaLinux,
   FaMicrosoft,
-  FaServer,
-  FaTerminal,
-  FaCircleCheck,
   FaWrench,
+  FaLocationDot,
 } from "react-icons/fa6";
-import Scene3D from "./Scene3D";
 import "./App.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const experiences = [
+const currentYear = new Date().getFullYear();
+
+const jobs = [
   {
-    number: "01",
-    period: "DEC 2026 — PRESENT",
-    company: "REDBRICK OFFICES",
-    role: "CLOUD & INFRASTRUCTURE ARCHITECT",
-    location: "NAVI MUMBAI",
-    description:
-      "Designing and supporting scalable IT infrastructure across cloud, hybrid environments, system architecture and endpoint solutions.",
-    tags: [
-      "IT Infrastructure",
-      "System Design",
-      "Endpoint Solutions",
-      "Cloud",
-      "High Availability",
-    ],
-    current: true,
+    date: "Dec 2026 — Present",
+    role: "Cloud & Infrastructure Architect",
+    company: "Redbrick Offices",
+    place: "Navi Mumbai",
+    text: "Supporting scalable IT infrastructure across cloud and hybrid environments, system architecture and endpoint solutions.",
+    tags: ["Infrastructure", "System design", "Endpoints", "Cloud"],
   },
   {
-    number: "02",
-    period: "SEP 2025 — NOV 2026",
-    company: "MEHRWERT INFOTECH PVT. LTD.",
-    role: "IT SUPPORT EXECUTIVE",
-    description:
-      "Supporting users across hardware, software, Windows and network environments, with a focus on diagnosis, reliable fixes and smooth day-to-day IT operations.",
-    tags: ["Hardware", "Software", "Windows", "Networking", "User Support"],
-    current: false,
+    date: "Sep 2025 — Nov 2026",
+    role: "IT Support Executive",
+    company: "Mehrwert Infotech Pvt. Ltd.",
+    text: "Diagnosing hardware, software, Windows and network issues while keeping day-to-day IT operations reliable.",
+    tags: ["Hardware", "Software", "Windows", "Networking"],
   },
   {
-    number: "03",
-    period: "MAR 2024 — SEP 2025",
-    company: "BP MARINE ACADEMY",
-    role: "DESKTOP SUPPORT ENGINEER",
-    description:
-      "Handled desktop and laptop support, Windows and Ubuntu installations, Outlook setup, LAN/TCP-IP troubleshooting, backups and specialised academy IT systems.",
-    tags: ["Windows", "Ubuntu", "LAN / TCP-IP", "Outlook", "CCTV"],
-    current: false,
+    date: "Mar 2024 — Sep 2025",
+    role: "Desktop Support Engineer",
+    company: "BP Marine Academy",
+    text: "Provided desktop and laptop support, OS installations, Outlook setup, LAN/TCP-IP troubleshooting, backups and academy IT systems.",
+    tags: ["Windows", "Ubuntu", "LAN", "Outlook"],
   },
   {
-    number: "04",
-    period: "MAR 2019 — MAY 2019",
-    company: "INFIYUG TECHNOLOGIES",
-    role: "WEB DEVELOPMENT INTERN",
-    description:
-      "Assisted with website development and interface design, building an early foundation in HTML, CSS and web technologies.",
-    tags: ["HTML", "CSS", "Web", "UI"],
-    current: false,
+    date: "Mar — May 2019",
+    role: "Web Development Intern",
+    company: "InfiYug Technologies",
+    text: "Built an early foundation in HTML, CSS and web interfaces before developing a focused career in IT support.",
+    tags: ["HTML", "CSS", "Web"],
   },
 ];
 
-const capabilities = [
-  {
-    number: "01",
-    title: "WINDOWS",
-    subtitle: "SYSTEM SUPPORT",
-    description:
-      "Windows 7, 8, 10, 11 and Server installation, configuration, troubleshooting and user support.",
-    icon: <FaWindows />,
-    level: "CORE",
-  },
-  {
-    number: "02",
-    title: "ACTIVE",
-    subtitle: "DIRECTORY",
-    description:
-      "Practical understanding of users, groups, permissions, policies and Windows domain administration.",
-    icon: <FaShieldHalved />,
-    level: "KNOWLEDGE",
-  },
-  {
-    number: "03",
-    title: "NETWORK",
-    subtitle: "TROUBLESHOOTING",
-    description:
-      "LAN, TCP/IP, connectivity, DNS and DHCP troubleshooting using a structured diagnostic approach.",
-    icon: <FaNetworkWired />,
-    level: "CORE",
-  },
-  {
-    number: "04",
-    title: "MICROSOFT",
-    subtitle: "365 & OUTLOOK",
-    description:
-      "Microsoft Office, Outlook setup, account assistance, application troubleshooting and user support.",
-    icon: <FaMicrosoft />,
-    level: "CORE",
-  },
-  {
-    number: "05",
-    title: "HARDWARE",
-    subtitle: "ENDPOINT SUPPORT",
-    description:
-      "PC and laptop assembly, peripherals, maintenance, installation and hardware-level troubleshooting.",
-    icon: <FaDesktop />,
-    level: "CORE",
-  },
-  {
-    number: "06",
-    title: "LINUX",
-    subtitle: "UBUNTU SUPPORT",
-    description:
-      "Installation and basic troubleshooting experience with Ubuntu Linux environments.",
-    icon: <FaLinux />,
-    level: "CORE",
-  },
+const skills = [
+  { icon: <FaWindows />, name: "Windows", detail: "7 / 8 / 10 / 11 / Server" },
+  { icon: <FaShieldHalved />, name: "Active Directory", detail: "Users, groups & access" },
+  { icon: <FaNetworkWired />, name: "Networking", detail: "LAN, TCP/IP, DNS, DHCP" },
+  { icon: <FaMicrosoft />, name: "Microsoft 365", detail: "Outlook & Office support" },
+  { icon: <FaDesktop />, name: "Endpoints", detail: "PC, laptop & peripherals" },
+  { icon: <FaLinux />, name: "Ubuntu", detail: "Install & troubleshoot" },
 ];
 
-const supportStack = [
-  ["01", "ENDPOINTS", "PCs / LAPTOPS / PERIPHERALS", <FaDesktop />],
-  ["02", "WINDOWS", "INSTALL / CONFIGURE / TROUBLESHOOT", <FaWindows />],
-  ["03", "IDENTITY", "USERS / GROUPS / ACCESS", <FaShieldHalved />],
-  ["04", "NETWORK", "LAN / TCP-IP / DNS / DHCP", <FaNetworkWired />],
-  ["05", "APPLICATIONS", "OFFICE / OUTLOOK / USER APPS", <FaMicrosoft />],
-  ["06", "INFRASTRUCTURE", "SERVER / DEVICES / IT OPERATIONS", <FaServer />],
-];
-
-const troubleshootingSteps = [
-  ["01", "IDENTIFY", "Understand the user issue and reproduce the problem."],
-  ["02", "DIAGNOSE", "Separate hardware, software, network and access causes."],
-  ["03", "RESOLVE", "Apply the safest practical fix and restore service."],
-  ["04", "VERIFY", "Test the result with the user and confirm stability."],
-  ["05", "DOCUMENT", "Capture the useful fix so the next incident is faster."],
-];
-
-const labProjects = [
-  {
-    number: "01",
-    title: "ACTIVE DIRECTORY",
-    label: "WINDOWS DOMAIN LAB",
-    flow: ["USERS", "GROUPS", "POLICIES", "ACCESS"],
-    description:
-      "A practical lab for understanding Windows domain administration, user management and access control.",
-    icon: <FaShieldHalved />,
-    status: "LAB / LEARNING",
-  },
-  {
-    number: "02",
-    title: "NETWORK DIAGNOSTICS",
-    label: "TCP / IP WORKFLOW",
-    flow: ["DEVICE", "IP", "GATEWAY", "DNS"],
-    description:
-      "A structured endpoint-to-network workflow for finding connectivity and configuration problems.",
-    icon: <FaNetworkWired />,
-    status: "PRACTICAL",
-  },
-  {
-    number: "03",
-    title: "DESKTOP SUPPORT",
-    label: "ENDPOINT WORKFLOW",
-    flow: ["INSTALL", "CONFIGURE", "TEST", "RESOLVE"],
-    description:
-      "A repeatable workflow covering system setup, configuration, testing and troubleshooting.",
-    icon: <FaGears />,
-    status: "PRACTICAL",
-  },
-  {
-    number: "04",
-    title: "POWERSHELL",
-    label: "AUTOMATION DIRECTION",
-    flow: ["COMMAND", "SCRIPT", "TEST", "AUTOMATE"],
-    description:
-      "A learning track focused on using PowerShell to make common Windows support tasks faster and more repeatable.",
-    icon: <FaTerminal />,
-    status: "LEARNING",
-  },
-];
-
-const learningPath = [
-  ["01", "GROUP POLICY", "Building stronger Windows administration depth."],
-  ["02", "POWERSHELL", "Automating repetitive support tasks."],
-  ["03", "ENTRA ID", "Expanding identity and cloud administration knowledge."],
-  ["04", "INTUNE", "Learning modern endpoint management concepts."],
-  ["05", "ITSM", "Improving incident, change and documentation workflows."],
+const labs = [
+  ["01", "Identity Lab", "Active Directory", "Users → Groups → Policies → Access"],
+  ["02", "Network Lab", "TCP/IP Diagnostics", "Device → IP → Gateway → DNS"],
+  ["03", "Support Lab", "Desktop Workflow", "Install → Configure → Test → Resolve"],
+  ["04", "Automation Lab", "PowerShell", "Command → Script → Test → Automate"],
 ];
 
 function App() {
   const rootRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
-    const labGalleryMedia = gsap.matchMedia(rootRef);
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        ".hero-element",
-        { opacity: 0, y: 30 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.9,
-          stagger: 0.08,
-          ease: "power3.out",
-        }
-      );
-
-      gsap.fromTo(
-        ".hero-3d",
-        { opacity: 0, scale: 0.94 },
-        {
-          opacity: 1,
-          scale: 1,
-          duration: 1.25,
-          delay: 0.2,
-          ease: "power3.out",
-        }
+        ".reveal-on-load",
+        { opacity: 0, y: 18 },
+        { opacity: 1, y: 0, duration: 0.75, stagger: 0.08, ease: "power2.out" }
       );
 
       gsap.utils.toArray<HTMLElement>(".reveal").forEach((element) => {
         gsap.fromTo(
           element,
-          { opacity: 0, y: 35 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: element,
-              start: "top 86%",
-              once: true,
-            },
-          }
-        );
-      });
-
-      gsap.utils.toArray<HTMLElement>(".experience-card").forEach((card) => {
-        gsap.fromTo(
-          card,
-          { opacity: 0, x: -25 },
-          {
-            opacity: 1,
-            x: 0,
-            duration: 0.75,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: card,
-              start: "top 88%",
-              once: true,
-            },
-          }
-        );
-      });
-
-      gsap.utils.toArray<HTMLElement>(".stack-card").forEach((card, index) => {
-        gsap.fromTo(
-          card,
-          { opacity: 0, y: 25 },
+          { opacity: 0, y: 24 },
           {
             opacity: 1,
             y: 0,
             duration: 0.65,
-            delay: index * 0.04,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: card,
-              start: "top 90%",
-              once: true,
-            },
+            ease: "power2.out",
+            scrollTrigger: { trigger: element, start: "top 88%" },
           }
         );
       });
-
-      labGalleryMedia.add(
-        "(min-width: 769px) and (prefers-reduced-motion: no-preference)",
-        () => {
-          const gallery = rootRef.current?.querySelector<HTMLElement>(".labs-gallery");
-          const track = gallery?.querySelector<HTMLElement>(".labs-grid");
-          if (!gallery || !track) return;
-
-          const getScrollDistance = () =>
-            Math.max(0, track.scrollWidth - gallery.clientWidth);
-
-          return gsap.to(track, {
-            x: () => -getScrollDistance(),
-            ease: "none",
-            scrollTrigger: {
-              trigger: gallery,
-              start: "top top+=100",
-              end: () => `+=${getScrollDistance()}`,
-              pin: gallery,
-              pinSpacing: true,
-              scrub: 1,
-              anticipatePin: 1,
-              invalidateOnRefresh: true,
-            },
-          });
-        }
-      );
     }, rootRef);
 
-    return () => {
-      ctx.revert();
-      labGalleryMedia.revert();
-    };
+    return () => ctx.revert();
   }, []);
 
   return (
-    <div className="portfolio-shell" ref={rootRef}>
-      <header className="site-header">
-        <a className="brand-mark" href="#top" aria-label="Rajeev Singh home">
-          <span>R</span>
-          <span>S</span>
+    <div className="paper" ref={rootRef}>
+      <header className="masthead" id="top">
+        <a className="wordmark" href="#top" aria-label="Rajeev Singh home">
+          <span>RAJEEV</span>
+          <strong>SINGH</strong>
         </a>
-
-        <nav className="desktop-nav">
-          <a href="#about">ABOUT</a>
-          <a href="#experience">EXPERIENCE</a>
-          <a href="#skills">SKILLS</a>
-          <a href="#labs">LABS</a>
-          <a href="#contact">CONTACT</a>
+        <nav className="topnav" aria-label="Primary navigation">
+          <a href="#career">Career</a>
+          <a href="#skills">Skills</a>
+          <a href="#labs">Labs</a>
+          <a href="#contact">Contact</a>
         </nav>
-
-        <a className="header-contact" href="#contact">
-          CONTACT <FaArrowUpRightFromSquare />
+        <a className="edition" href="mailto:rajivssingh810@gmail.com">
+          <span>NAVI MUMBAI EDITION</span>
+          <strong>LET’S TALK <FaArrowUpRightFromSquare /></strong>
         </a>
       </header>
 
-      <main id="top">
-        <section className="hero-section premium-hero">
-          <div className="hero-grid">
-            <div className="hero-copy">
-              <div className="hero-element availability">
-                <span className="status-dot" />
-                AVAILABLE FOR IT OPPORTUNITIES
-              </div>
-
-              <div className="hero-element hero-index">
-                01 <span>—</span> IT SUPPORT / SYSTEMS
-              </div>
-
-              <h1 className="hero-element hero-title">
-                <span>RAJEEV</span>
-                <span className="outline-word">SINGH</span>
-              </h1>
-
-              <div className="hero-element hero-role">
-                <span>IT SUPPORT</span>
-                <span>ENGINEER</span>
-              </div>
-
-              <p className="hero-element hero-intro">
-                Desktop Support Engineering experience backed by a structured
-                troubleshooting workflow and hands-on IT infrastructure skills
-                across endpoints, Windows, Linux and networks.
-              </p>
-
-              <div className="hero-element hero-actions">
-                <a href="#experience" className="primary-button">
-                  EXPLORE EXPERIENCE <FaArrowUpRightFromSquare />
-                </a>
-                <a href="#contact" className="secondary-button">
-                  GET IN TOUCH <FaArrowUpRightFromSquare />
-                </a>
-              </div>
-
-              <div className="hero-proof hero-element">
-                <div>
-                  <strong>02+</strong>
-                  <span>YEARS IT SUPPORT</span>
-                </div>
-                <div>
-                  <strong>DIAGNOSE</strong>
-                  <span>→ RESOLVE → VERIFY</span>
-                </div>
-                <div>
-                  <strong>INFRASTRUCTURE</strong>
-                  <span>CORE FOCUS</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="hero-visual">
-              <div className="hero-3d">
-                <Scene3D />
-              </div>
-
-              <div className="hero-floating-card hero-card-one">
-                <span>EXPERIENCE</span>
-                <strong>DESKTOP SUPPORT</strong>
-              </div>
-
-              <div className="hero-floating-card hero-card-two">
-                <span>WORKFLOW</span>
-                <strong>DIAGNOSE → VERIFY</strong>
-              </div>
-
-              <div className="hero-floating-card hero-card-three">
-                <span>IT INFRASTRUCTURE</span>
-                <strong>ENDPOINTS · NETWORKS</strong>
-              </div>
-            </div>
-          </div>
-
-          <div className="hero-bottom">
-            <span>01 — 08</span>
-            <span className="scroll-indicator">
-              SCROLL <span />
-              <FaArrowDown />
-            </span>
-            <span>IT OPERATIONS / SYSTEMS</span>
-          </div>
+      <main>
+        <section className="breaking-strip" aria-label="Availability">
+          <span className="breaking-label">AVAILABLE</span>
+          <p>IT Support · Desktop Support · Systems &amp; Infrastructure</p>
+          <time>Updated {currentYear}</time>
         </section>
 
-        <div className="system-bar">
-          {["WINDOWS", "ACTIVE DIRECTORY", "MICROSOFT 365", "TCP / IP", "HARDWARE"].map(
-            (item) => (
-              <div key={item}>
-                <span className="mini-dot" />
-                {item}
-              </div>
-            )
-          )}
-        </div>
-
-        <section className="about-section section-block" id="about">
-          <div className="section-number">02</div>
-
-          <div className="section-heading reveal">
-            <span className="eyebrow">ABOUT ME</span>
-            <h2>
-              I KEEP
-              <br />
-              <em>SYSTEMS</em>
-              <br />
-              RUNNING.
-            </h2>
-          </div>
-
-          <div className="about-layout">
-            <div className="about-main reveal">
-              <p className="about-lead">
-                IT Support professional focused on desktop support, Windows
-                administration, system troubleshooting, hardware, software and
-                network support.
-              </p>
-              <p className="about-detail">
-                My approach is simple: understand the issue, isolate the cause,
-                restore service, verify the result and leave a useful trail for
-                the next person. I enjoy the practical side of IT where users,
-                devices and systems all need to work together.
-              </p>
-            </div>
-
-            <div className="system-panel reveal">
-              <div className="panel-header">
-                <span>FIELD PROFILE</span>
-                <span className="panel-live">
-                  <i /> LIVE
-                </span>
-              </div>
-              <div className="profile-row">
-                <span>ROLE</span>
-                <strong>IT SUPPORT ENGINEER</strong>
-              </div>
-              <div className="profile-row">
-                <span>FOCUS</span>
-                <strong>ENDPOINT + NETWORK</strong>
-              </div>
-              <div className="profile-row">
-                <span>ENVIRONMENT</span>
-                <strong>WINDOWS / LINUX</strong>
-              </div>
-              <div className="profile-row">
-                <span>METHOD</span>
-                <strong>DIAGNOSE → RESOLVE</strong>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="stack-section section-block">
-          <div className="section-number">03</div>
-
-          <div className="section-heading compact-heading reveal">
-            <span className="eyebrow">IT OPERATIONS</span>
-            <h2>
-              THE SUPPORT
-              <br />
-              <em>STACK.</em>
-            </h2>
-          </div>
-
-          <div className="stack-intro reveal">
-            <p>
-              The practical layers I think through when supporting a user,
-              endpoint or workplace system.
-            </p>
-          </div>
-
-          <div className="stack-grid">
-            {supportStack.map(([number, title, detail, icon]) => (
-            <article className="stack-card reveal" key={String(number)}>
-                <div className="stack-top">
-                  <span>{number}</span>
-                  <div className="stack-icon">{icon}</div>
-                </div>
-                <h3>{title}</h3>
-                <p>{detail}</p>
-                <span className="stack-arrow">↗</span>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="experience-section section-block" id="experience">
-          <div className="section-number">04</div>
-
-          <div className="section-heading reveal">
-            <span className="eyebrow">EXPERIENCE</span>
-            <h2>
-              THE
-              <br />
-              <em>JOURNEY.</em>
-            </h2>
-          </div>
-
-          <div className="experience-intro reveal">
-            <span>CAREER TIMELINE</span>
-            <p>
-              Learning, troubleshooting and growing through real-world support
-              environments.
-            </p>
-          </div>
-
-          <div className="experience-list">
-            {experiences.map((item) => (
-              <article
-                className={`experience-card reveal ${item.current ? "is-current" : ""}`}
-                key={item.number}
-              >
-                <div className="experience-meta">
-                  <span>{item.number}</span>
-                  <span>{item.period}</span>
-                </div>
-
-                <div className="experience-company">
-                  <div className="current-marker">
-                    {item.current ? "CURRENT" : "EXPERIENCE"}
-                  </div>
-                  <h3>{item.company}</h3>
-                  <h4>{item.role}</h4>
-                  {item.location && (
-                    <p className="experience-location">{item.location}</p>
-                  )}
-                </div>
-
-                <p className="experience-description">{item.description}</p>
-
-                <div className="experience-tags">
-                  {item.tags.map((tag) => (
-                    <span key={tag}>{tag}</span>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="skills-section section-block" id="skills">
-          <div className="section-number">05</div>
-
-          <div className="section-heading reveal">
-            <span className="eyebrow">SKILLS & TOOLS</span>
-            <h2>
-              BUILT FOR
-              <br />
-              <em>SUPPORT.</em>
-            </h2>
-          </div>
-
-          <div className="capabilities-grid">
-            {capabilities.map((item) => (
-              <article className="capability-card reveal" key={item.number}>
-                <div className="capability-top">
-                  <span>{item.number}</span>
-                  <div className="capability-icon">{item.icon}</div>
-                </div>
-
-                <div className="capability-heading">
-                  <div className="skill-level">{item.level}</div>
-                  <h3>{item.title}</h3>
-                  <h4>{item.subtitle}</h4>
-                </div>
-
-                <p>{item.description}</p>
-                <span className="capability-line" />
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="method-section section-block">
-          <div className="method-panel reveal">
-            <div className="method-heading">
-              <span className="eyebrow">TROUBLESHOOTING METHOD</span>
-              <h2>
-                FROM ISSUE
-                <br />
-                <em>TO RESOLUTION.</em>
-              </h2>
+        <section className="lead-story">
+          <div className="story-copy">
+            <div className="kicker reveal-on-load">The profile report / No. 01</div>
+            <h1 className="reveal-on-load">
+              Making complex
+              <em>systems feel</em>
+              simple.
+            </h1>
+            <div className="dek reveal-on-load">
               <p>
-                A repeatable support mindset that keeps troubleshooting
-                structured instead of random.
+                <strong>Rajeev Singh</strong> is a desktop support and IT operations professional
+                based in Navi Mumbai, focused on dependable fixes for the people and systems
+                behind everyday work.
               </p>
+              <a href="#career">Read the career report <FaArrowDown /></a>
             </div>
+          </div>
 
-            <div className="method-list">
-              {troubleshootingSteps.map(([number, title, description]) => (
-                <div className="method-row" key={number}>
-                  <span>{number}</span>
-                  <div>
-                    <strong>{title}</strong>
-                    <p>{description}</p>
-                  </div>
-                  <FaCircleCheck />
-                </div>
-              ))}
+          <aside className="portrait-panel reveal-on-load" aria-label="Profile summary">
+            <div className="portrait-index">
+              <span>RS</span>
+              <span>01 / 2026</span>
             </div>
+            <div className="portrait-mark">
+              <FaWrench />
+              <span>DESKTOP<br />SUPPORT</span>
+            </div>
+            <dl>
+              <div><dt>Role</dt><dd>IT Support Engineer</dd></div>
+              <div><dt>Location</dt><dd>Navi Mumbai, MH</dd></div>
+              <div><dt>Experience</dt><dd>Desktop &amp; Systems</dd></div>
+            </dl>
+          </aside>
+        </section>
+
+        <section className="briefing-bar">
+          <div><span>01</span><strong>Desktop support</strong></div>
+          <div><span>02</span><strong>Windows environments</strong></div>
+          <div><span>03</span><strong>Network diagnostics</strong></div>
+          <div><span>04</span><strong>Reliable infrastructure</strong></div>
+        </section>
+
+        <section className="career-section" id="career">
+          <header className="section-rule reveal">
+            <span>Career chronology</span>
+            <strong>02 / 06</strong>
+          </header>
+          <div className="career-heading reveal">
+            <h2>From front-line<br /><em>support to systems.</em></h2>
+            <p>A practical career built through real workplace issues, users, endpoints and growing infrastructure responsibility.</p>
+          </div>
+
+          <div className="timeline">
+            {jobs.map((job, index) => (
+              <article className={`job-row reveal ${index === 0 ? "job-current" : ""}`} key={job.company}>
+                <div className="job-date">
+                  <span>{job.date}</span>
+                  {index === 0 && <b>Current</b>}
+                </div>
+                <div className="job-main">
+                  <h3>{job.role}</h3>
+                  <h4>{job.company}</h4>
+                  {job.place && <span className="job-place"><FaLocationDot /> {job.place}</span>}
+                  <p>{job.text}</p>
+                </div>
+                <div className="job-tags">
+                  {job.tags.map((tag) => <span key={tag}>{tag}</span>)}
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 
-        <section className="labs-section section-block" id="labs">
-          <div className="section-number">06</div>
-
-          <div className="section-heading reveal">
-            <span className="eyebrow">PRACTICAL LABS</span>
-            <h2>
-              I LEARN BY
-              <br />
-              <em>BUILDING.</em>
-            </h2>
-          </div>
-
-          <div className="labs-intro reveal">
-            <p>
-              Hands-on environments and repeatable workflows used to deepen
-              systems knowledge without pretending lab work is production
-              experience.
-            </p>
-          </div>
-
-          <div className="labs-gallery">
-            <div className="labs-gallery-meta" aria-hidden="true">
-              <span>FIELD NOTES / 01—04</span>
-              <span>SCROLL TO EXPLORE <b>↔</b></span>
+        <section className="skills-section" id="skills">
+          <header className="section-rule reveal">
+            <span>Field guide</span>
+            <strong>03 / 06</strong>
+          </header>
+          <div className="skills-layout">
+            <div className="skills-heading reveal">
+              <span className="vertical-label">Capabilities</span>
+              <h2>The working<br /><em>toolkit.</em></h2>
             </div>
-            <div className="labs-grid">
-              {labProjects.map((project) => (
-                <article className="lab-card reveal" key={project.number}>
-                  <div className="lab-top">
-                    <span>{project.number}</span>
-                    <div className="lab-icon">{project.icon}</div>
-                  </div>
-
-                  <span className="lab-label">{project.label}</span>
-                  <h3>{project.title}</h3>
-
-                  <div className="lab-flow">
-                    {project.flow.map((step, index) => (
-                      <div key={step}>
-                        <span>{step}</span>
-                        {index < project.flow.length - 1 && <i>→</i>}
-                      </div>
-                    ))}
-                  </div>
-
-                  <p>{project.description}</p>
-
-                  <div className="lab-status">
-                    <span />
-                    {project.status}
-                  </div>
+            <div className="skills-grid">
+              {skills.map((skill, index) => (
+                <article className="skill-card reveal" key={skill.name}>
+                  <span className="skill-number">0{index + 1}</span>
+                  <div className="skill-icon">{skill.icon}</div>
+                  <h3>{skill.name}</h3>
+                  <p>{skill.detail}</p>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="learning-section section-block">
-          <div className="learning-layout">
-            <div className="learning-copy reveal">
-              <span className="eyebrow">NEXT LAYER</span>
-              <h2>
-                BUILDING
-                <br />
-                <em>DEPTH.</em>
-              </h2>
-              <p>
-                Areas I am actively building toward as I grow from support into
-                deeper systems and administration work.
-              </p>
-            </div>
+        <section className="method-section">
+          <div className="method-title reveal">
+            <span>Method / 5 steps</span>
+            <h2>Every issue has<br />a clear <em>route.</em></h2>
+          </div>
+          <ol className="method-list">
+            {[
+              ["Identify", "Listen to the report and reproduce the problem."],
+              ["Diagnose", "Separate hardware, software, network and access causes."],
+              ["Resolve", "Apply the safest fix and restore service."],
+              ["Verify", "Test the result and confirm stability."],
+              ["Document", "Record the useful fix for the next incident."],
+            ].map(([title, text], index) => (
+              <li className="reveal" key={title}>
+                <span>0{index + 1}</span>
+                <strong>{title}</strong>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
 
-            <div className="learning-list">
-              {learningPath.map(([number, title, description]) => (
-                <div className="learning-row reveal" key={number}>
-                  <span>{number}</span>
-                  <div>
-                    <strong>{title}</strong>
-                    <p>{description}</p>
-                  </div>
-                  <FaArrowUpRightFromSquare />
-                </div>
-              ))}
-            </div>
+        <section className="labs-section" id="labs">
+          <header className="section-rule reveal">
+            <span>Practice desk</span>
+            <strong>04 / 06</strong>
+          </header>
+          <div className="labs-heading reveal">
+            <h2>Field notes &amp;<br /><em>learning labs.</em></h2>
+            <p>Hands-on environments used to build depth, document processes and prepare for broader systems responsibility.</p>
+          </div>
+          <div className="lab-grid">
+            {labs.map(([number, kind, title, flow]) => (
+              <article className="lab-card reveal" key={number}>
+                <div className="lab-meta"><span>{kind}</span><b>{number}</b></div>
+                <h3>{title}</h3>
+                <p>{flow}</p>
+                <span className="lab-status">Lab / learning</span>
+              </article>
+            ))}
           </div>
         </section>
 
-        <section className="resume-section">
-          <div className="resume-grid">
-            <div className="resume-copy reveal">
-              <span className="eyebrow">PROFILE READY</span>
-              <h2>
-                LET'S BUILD
-                <br />
-                <em>SOMETHING RELIABLE.</em>
-              </h2>
-            </div>
-
-            <div className="resume-action reveal">
-              <div className="resume-signal">
-                <FaWrench />
-                <span>IT SUPPORT / SYSTEMS</span>
-              </div>
-              <p>
-                Looking for an IT Support, Desktop Support or System
-                Administration opportunity? Let's connect and discuss how I can
-                contribute.
-              </p>
-              <a href="#contact" className="primary-button large-button">
-                CONNECT WITH ME <FaArrowUpRightFromSquare />
-              </a>
-            </div>
+        <section className="contact-section" id="contact">
+          <div className="contact-mark reveal">
+            <span>OPEN</span>
+            <strong>FOR<br />WORK</strong>
           </div>
-        </section>
-
-        <section className="contact-section section-block" id="contact">
-          <div className="section-number">07</div>
-
-          <div className="contact-heading reveal">
-            <span className="eyebrow">CONTACT</span>
-            <h2>
-              LET'S
-              <br />
-              <em>CONNECT.</em>
-            </h2>
+          <div className="contact-copy reveal">
+            <span>Final note / 05 / 06</span>
+            <h2>Let’s keep<br /><em>the work moving.</em></h2>
             <p>
-              Open to IT Support, Desktop Support and System Administration
-              opportunities, technical discussions and professional
-              collaboration.
+              Available for IT Support, Desktop Support and System Administration opportunities
+              in Navi Mumbai and the wider Mumbai region.
             </p>
           </div>
-
-          <div className="contact-grid">
-            <a
-              className="contact-card reveal"
-              href="mailto:rajivssingh810@gmail.com"
-            >
-              <div className="contact-icon">
-                <FaEnvelope />
-              </div>
-              <div>
-                <span>EMAIL</span>
-                <strong>rajivssingh810@gmail.com</strong>
-              </div>
-              <FaArrowUpRightFromSquare className="contact-arrow" />
+          <div className="contact-links reveal">
+            <a href="mailto:rajivssingh810@gmail.com">
+              <FaEnvelope /><span><b>Email</b>rajivssingh810@gmail.com</span><FaArrowUpRightFromSquare />
             </a>
-
-            <a className="contact-card reveal" href="tel:+919324910710">
-              <div className="contact-icon">
-                <FaPhone />
-              </div>
-              <div>
-                <span>PHONE</span>
-                <strong>+91 9324910710</strong>
-              </div>
-              <FaArrowUpRightFromSquare className="contact-arrow" />
+            <a href="tel:+919324910710">
+              <FaPhone /><span><b>Phone</b>+91 93249 10710</span><FaArrowUpRightFromSquare />
             </a>
-
-            <a
-              className="contact-card reveal"
-              href="https://www.linkedin.com/in/rajeev-singh-06915137a"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <div className="contact-icon">
-                <FaLinkedinIn />
-              </div>
-              <div>
-                <span>LINKEDIN</span>
-                <strong>/in/rajeev-singh-06915137a</strong>
-              </div>
-              <FaArrowUpRightFromSquare className="contact-arrow" />
+            <a href="https://www.linkedin.com/in/rajeev-singh-06915137a" target="_blank" rel="noreferrer">
+              <FaLinkedinIn /><span><b>LinkedIn</b>/in/rajeev-singh-06915137a</span><FaArrowUpRightFromSquare />
             </a>
-
-            <div className="contact-card status-card reveal">
-              <div className="contact-icon status-icon">
-                <span />
-              </div>
-              <div>
-                <span>STATUS</span>
-                <strong>OPEN FOR OPPORTUNITIES</strong>
-              </div>
-            </div>
           </div>
         </section>
       </main>
 
-      <footer className="site-footer">
-        <div>
-          <strong>RAJEEV SINGH</strong>
-          <span>IT SUPPORT ENGINEER</span>
-        </div>
-        <div>
-          <span>IT OPERATIONS / SYSTEMS</span>
-          <span>© {new Date().getFullYear()}</span>
-        </div>
+      <footer className="footer">
+        <strong>RAJEEV SINGH</strong>
+        <span>IT Support Engineer · Navi Mumbai</span>
+        <span>© {currentYear}</span>
       </footer>
     </div>
   );
