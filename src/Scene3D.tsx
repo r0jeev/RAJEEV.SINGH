@@ -7,10 +7,10 @@ import * as THREE from "three";
    UNIQUE COLOUR PALETTE
 ========================================================= */
 
-const RED = "#F43F5E";
-const CORAL = "#FB7185";
-const DARK = "#0B080A";
-const PANEL = "#151013";
+const RED = "#42DBE8";
+const CORAL = "#5D7CFF";
+const DARK = "#080B12";
+const PANEL = "#111722";
 
 /* =========================================================
    MONITOR
@@ -139,13 +139,13 @@ function Monitor() {
       <mesh position={[-2.15, 0.30, 0.27]}>
         <boxGeometry args={[0.95, 0.06, 0.03]} />
 
-        <meshBasicMaterial color="#62515A" />
+        <meshBasicMaterial color="#37435A" />
       </mesh>
 
       <mesh position={[-2.15, 0.10, 0.27]}>
         <boxGeometry args={[0.75, 0.06, 0.03]} />
 
-        <meshBasicMaterial color="#62515A" />
+        <meshBasicMaterial color="#37435A" />
       </mesh>
 
       {/* Network graph */}
@@ -187,7 +187,7 @@ function Monitor() {
       <mesh position={[-1.55, -0.75, 0.27]}>
         <boxGeometry args={[2.0, 0.08, 0.03]} />
 
-        <meshBasicMaterial color="#413035" />
+        <meshBasicMaterial color="#26344D" />
       </mesh>
 
       <mesh position={[0.75, -0.75, 0.27]}>
