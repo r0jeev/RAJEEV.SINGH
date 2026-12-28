@@ -341,10 +341,10 @@
 .skills-section { border-top: 1px solid var(--ink); }
 .skills-layout {
   display: grid;
-  grid-template-columns: 350px 1fr;
+  grid-template-columns: minmax(440px, .85fr) minmax(0, 1.15fr);
   padding-top: 50px;
 }
-.skills-heading { position: relative; }
+.skills-heading { position: relative; min-width: 0; }
 .vertical-label {
   writing-mode: vertical-rl;
   position: absolute;
@@ -498,7 +498,8 @@
   .lead-story { grid-template-columns: 1fr 300px; }
   .story-copy h1 { font-size: 82px; }
   .job-row { grid-template-columns: 180px 1fr 200px; }
-  .skills-layout { grid-template-columns: 280px 1fr; }
+  .skills-layout { grid-template-columns: minmax(300px, .8fr) minmax(0, 1.2fr); }
+  .skills-heading h2 { font-size: clamp(42px, 5.2vw, 58px); letter-spacing: -3px; }
   .contact-section { grid-template-columns: 220px 1fr 340px; }
 }
 
