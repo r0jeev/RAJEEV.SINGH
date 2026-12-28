@@ -332,8 +332,9 @@ function App() {
               </div>
 
               <p className="hero-element hero-intro">
-                I solve technical problems, support users and keep workplace
-                systems running reliably across endpoints, Windows and networks.
+                Desktop Support Engineering experience backed by a structured
+                troubleshooting workflow and hands-on IT infrastructure skills
+                across endpoints, Windows, Linux and networks.
               </p>
 
               <div className="hero-element hero-actions">
@@ -351,11 +352,11 @@ function App() {
                   <span>YEARS IT SUPPORT</span>
                 </div>
                 <div>
-                  <strong>ENDPOINT</strong>
-                  <span>+ NETWORK</span>
+                  <strong>DIAGNOSE</strong>
+                  <span>→ RESOLVE → VERIFY</span>
                 </div>
                 <div>
-                  <strong>WINDOWS</strong>
+                  <strong>INFRASTRUCTURE</strong>
                   <span>CORE FOCUS</span>
                 </div>
               </div>
@@ -367,18 +368,18 @@ function App() {
               </div>
 
               <div className="hero-floating-card hero-card-one">
-                <span>WINDOWS</span>
-                <strong>ONLINE</strong>
+                <span>EXPERIENCE</span>
+                <strong>DESKTOP SUPPORT</strong>
               </div>
 
               <div className="hero-floating-card hero-card-two">
-                <span>NETWORK</span>
-                <strong>STABLE</strong>
+                <span>WORKFLOW</span>
+                <strong>DIAGNOSE → VERIFY</strong>
               </div>
 
               <div className="hero-floating-card hero-card-three">
-                <span>SUPPORT</span>
-                <strong>ACTIVE</strong>
+                <span>IT INFRASTRUCTURE</span>
+                <strong>ENDPOINTS · NETWORKS</strong>
               </div>
             </div>
           </div>

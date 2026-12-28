@@ -20,6 +20,7 @@ function Monitor() {
   const group = useRef<THREE.Group>(null);
   const scan = useRef<THREE.Mesh>(null);
   const pulse = useRef<THREE.Mesh>(null);
+  const workflowNodes = useRef<THREE.Mesh[]>([]);
 
   useFrame((state) => {
     const t = state.clock.elapsedTime;
@@ -43,6 +44,15 @@ function Monitor() {
 
       pulse.current.scale.setScalar(scale);
     }
+
+    const activeStep = Math.floor(t * 0.8) % workflowNodes.current.length;
+    workflowNodes.current.forEach((node, index) => {
+      const isActive = index === activeStep;
+      const pulseScale = isActive ? 1 + Math.sin(t * 8) * 0.18 : 1;
+      node.scale.setScalar(pulseScale);
+      const material = node.material as THREE.MeshBasicMaterial;
+      material.opacity = isActive ? 1 : 0.45;
+    });
   });
 
   return (
@@ -195,6 +205,30 @@ function Monitor() {
 
         <meshBasicMaterial color={RED} />
       </mesh>
+
+      {/* Troubleshooting workflow progress */}
+      {Array.from({ length: 5 }).map((_, index) => (
+        <group key={index} position={[-1.45 + index * 0.72, -1.12, 0.3]}>
+          {index < 4 && (
+            <mesh position={[0.36, 0, 0]}>
+              <boxGeometry args={[0.47, 0.025, 0.025]} />
+              <meshBasicMaterial color={CORAL} transparent opacity={0.55} />
+            </mesh>
+          )}
+          <mesh
+            ref={(node) => {
+              if (node) workflowNodes.current[index] = node;
+            }}
+          >
+            <sphereGeometry args={[0.09, 16, 16]} />
+            <meshBasicMaterial
+              color={index % 2 === 0 ? RED : CORAL}
+              transparent
+              opacity={0.45}
+            />
+          </mesh>
+        </group>
+      ))}
 
       {/* Animated scan line */}
 
